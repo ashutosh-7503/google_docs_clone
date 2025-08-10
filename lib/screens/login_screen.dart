@@ -1,10 +1,12 @@
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_docs_clone/auth_repository.dart/auth_repository.dart';
 import 'package:google_docs_clone/widget/custom_button.dart';
+// import 'package:google_sign_in_web/web_only.dart';
+// import 'package:google_sign_in/google_sign_in.dart';
+
 import 'package:routemaster/routemaster.dart';
 
 class LoginScreen extends ConsumerWidget {
@@ -23,6 +25,8 @@ class LoginScreen extends ConsumerWidget {
       sMessenger.showSnackBar(SnackBar(content: Text(errorModel.error!)));
     }
   }
+
+  void signInOnWeb() {}
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -102,15 +106,18 @@ class LoginScreen extends ConsumerWidget {
                           ),
                         ),
                         const SizedBox(height: 16),
+                        // GoogleSignIn.instance.supportsAuthenticate()?
                         CustomButton(
                           text: 'CONTINUE WITH GOOGLE',
-                          onTapped: () => signInWithGoogle(ref, context),
+                          onTapped: () {
+                            signInWithGoogle(ref, context);
+                          },
                         ),
-                        const SizedBox(height: 16),
-                        CustomButton(
-                          text: 'CONTINUE WITH GITHUB',
-                          onTapped: () {},
-                        ),
+                        // const SizedBox(height: 16),
+                        // CustomButton(
+                        //   text: 'CONTINUE WITH GITHUB',
+                        //   onTapped: () {},
+                        // ),
                       ],
                     ),
                   ),

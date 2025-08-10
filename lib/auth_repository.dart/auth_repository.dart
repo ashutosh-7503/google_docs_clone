@@ -32,16 +32,19 @@ class AuthRepository {
        _client = client,
        _localStorageRepository = localStorageRepository;
 
-  Future<ErrorModel> signInWithGoogle() async {
-    ErrorModel error = ErrorModel(error: 'Some error occured.', data: null);
-    try {
-      await _googleSignIn.initialize(
+  void initGoogle() async{
+    await _googleSignIn.initialize(
         clientId:
             "970581351205-560ga5pp6tkktnm0bev14hoopjafgd36.apps.googleusercontent.com",
         serverClientId: UniversalPlatform.isAndroid || UniversalPlatform.isIOS
             ? "970581351205-pelt3ngpebtmq12lp26vq5mpa3db3254.apps.googleusercontent.com"
             : null,
       );
+  }
+
+  Future<ErrorModel> signInWithGoogle() async {
+    ErrorModel error = ErrorModel(error: 'Some error occured.', data: null);
+    try {
       final user = await _googleSignIn.authenticate(
         scopeHint: [
           'email',
@@ -77,6 +80,7 @@ class AuthRepository {
       }
       return error;
     } catch (e) {
+      print(e);
       return ErrorModel(error: e.toString(), data: null);
     }
   }

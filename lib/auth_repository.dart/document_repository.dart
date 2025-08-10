@@ -1,7 +1,7 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_docs_clone/auth_repository.dart/auth_repository.dart';
 import 'package:google_docs_clone/constants.dart';
 import 'package:google_docs_clone/models/document_model.dart';
 import 'package:google_docs_clone/models/error_model.dart';
@@ -10,6 +10,21 @@ import 'package:http/http.dart';
 final documentRespositoryProvider = Provider(
   (ref) => DocumentRepository(client: Client()),
 );
+
+final documentsProvider = FutureProvider.autoDispose<List<DocumentModel>>((
+  ref,
+) async {
+  final user = ref.watch(userProvider);
+  final token = user?.token;
+  if (token == null || token.isEmpty) return [];
+  final repo = ref.watch(documentRespositoryProvider);
+  final ErrorModel result = await repo.getDocuments(token);
+  if (result.error != null) {
+    throw Exception(result.error);
+  }
+  final data = result.data as List<DocumentModel>;
+  return data;
+});
 
 class DocumentRepository {
   final Client _client;
@@ -49,14 +64,15 @@ class DocumentRepository {
     required String id,
     required String title,
   }) async {
-    await _client.post(
+    final res = await _client.post(
       Uri.parse('$host/doc/title'),
       headers: {
         'Content-Type': 'application/json; charset=UTF-8',
         'x-auth-token': token,
       },
-      body: jsonEncode({'title': title, 'id': id}),
+      body: jsonEncode({"title": title, "id": id}),
     );
+    print(res.body);
   }
 
   Future<ErrorModel> getDocuments(String token) async {
@@ -93,14 +109,14 @@ class DocumentRepository {
           'x-auth-token': token,
         },
       );
-      print(res.body);
+      print('hello ${res.body}');
       switch (res.statusCode) {
         case 200:
           final document = DocumentModel.fromJson(res.body);
           error = ErrorModel(error: null, data: document);
           break;
         default:
-          throw 'This document does not exisit, please create a new one';
+          throw 'This document does not exist, please create a new one';
       }
     } catch (e) {
       error = ErrorModel(error: e.toString(), data: null);

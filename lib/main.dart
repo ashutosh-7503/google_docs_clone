@@ -19,9 +19,11 @@ class MyApp extends ConsumerStatefulWidget {
 }
 
 class _MyAppState extends ConsumerState<MyApp> {
+  final routeObserver = RoutemasterObserver;
   ErrorModel? errorModel;
   @override
   void initState() {
+    ref.read(authRepositoryProvider).initGoogle();
     getUserData();
     super.initState();
   }
@@ -32,7 +34,6 @@ class _MyAppState extends ConsumerState<MyApp> {
       ref.read(userProvider.notifier).update((state) => errorModel!.data);
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
