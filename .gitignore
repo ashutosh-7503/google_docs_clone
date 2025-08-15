@@ -42,4 +42,4 @@ app.*.map.json
 # Android Studio will place build artifacts here
 /android/app/debug
 /android/app/profile
-/android/app/release
+/android/app/releaseandroid/app/client_secret_970581351205-*.json
