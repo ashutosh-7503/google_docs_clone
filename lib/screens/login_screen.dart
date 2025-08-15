@@ -46,6 +46,7 @@ class LoginScreen extends ConsumerWidget {
                     image: AssetImage('assets/images/sphere.png'),
                   ),
                   shape: BoxShape.circle,
+
                 ),
               ),
             ),
