@@ -43,3 +43,5 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/releaseandroid/app/client_secret_970581351205-*.json
+android/app/client_secret_970581351205-*.json
+android/app/google_service.json
