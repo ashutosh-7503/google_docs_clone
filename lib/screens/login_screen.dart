@@ -46,9 +46,6 @@ class LoginScreen extends ConsumerWidget {
                     image: AssetImage('assets/images/sphere.png'),
                   ),
                   shape: BoxShape.circle,
-                  // gradient: RadialGradient(
-                  //   colors: [Colors.white, Colors.deepPurpleAccent[700]!],
-                  // ),
                 ),
               ),
             ),
@@ -63,9 +60,6 @@ class LoginScreen extends ConsumerWidget {
                     image: AssetImage('assets/images/sphere.png'),
                   ),
                   shape: BoxShape.circle,
-                  // gradient: RadialGradient(
-                  //   colors: [Colors.white, Colors.deepPurpleAccent[700]!],
-                  // ),
                 ),
               ),
             ),
